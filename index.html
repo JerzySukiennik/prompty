@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="color-scheme" content="light dark">
+<title>Prompty · Gzowo Labs</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h11M4 20h8"/></svg><span>gzowo labs</span><span class="slash">/</span><span class="brand-space">archiwum</span></div><button id="lock" hidden>Zablokuj</button></header>
+<main id="vault" class="vault">
+<div class="intro"><h1>Prompty<span>.</span></h1><p>Twoje archiwum poleceń do ponownego użycia.</p></div>
+<form id="gate" class="gate">
+<label for="key">Klucz dostępu</label>
+<div class="unlock"><input id="key" name="key" type="password" placeholder="Wklej klucz" spellcheck="false" autocomplete="off" autocapitalize="off" required><button class="primary" type="submit">Odblokuj</button></div>
+<p id="gate-help">Treść odszyfrowuje się na Twoim urządzeniu.</p>
+<p id="error" role="alert" hidden></p>
+</form>
+<noscript>Włącz JavaScript, żeby odblokować archiwum.</noscript>
+<section id="shelf" hidden aria-label="Biblioteka promptów">
+<div class="workspace">
+<aside class="index" aria-label="Indeks">
+<label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg><input id="search" type="search" placeholder="Szukaj w promptach" aria-label="Szukaj w tytułach i treści" autocomplete="off"><kbd>/</kbd></label>
+<div class="index-head"><span>INDEKS</span><label><span class="sr">Źródło</span><select id="source"><option value="">Wszystkie źródła</option></select></label></div>
+<ul id="results"></ul><div id="count" class="count" aria-live="polite"></div>
+</aside>
+<section class="reader" id="reader" aria-label="Wybrany prompt">
+<div id="empty" hidden><h2>Brak wyników</h2><p>Wpisz inną frazę albo wybierz wszystkie źródła.</p></div>
+<article id="entry">
+<div class="reader-head"><div class="entry-text"><p class="meta" id="meta"></p><h2 id="title" tabindex="-1"></h2><p id="summary"></p></div><button id="copy" class="primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M15 5V4H5v12h1"/></svg><span>Kopiuj prompt</span></button></div>
+<div class="paper" id="paper"></div>
+<div class="reader-foot"><button id="download" type="button">Pobierz TXT</button><a id="origin" hidden target="_blank" rel="noopener noreferrer">Otwórz źródło</a><span role="status" id="copy-status"></span></div>
+</article>
+</section>
+</div>
+</section>
+</main>
+<footer class="footer"><span>Gzowo Labs</span><span>Prywatna biblioteka</span></footer>
+</body>
+</html>
